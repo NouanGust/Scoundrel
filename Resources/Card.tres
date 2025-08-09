@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Carta" load_steps=2 format=3 uid="uid://causn4dmygiea"]
+
+[ext_resource type="Script" uid="uid://duq1yvmo7m1qf" path="res://Scripts/Card.gd" id="1_0v71l"]
+
+[resource]
+script = ExtResource("1_0v71l")
+naipe = ""
+valor = 0

@@ -1,0 +1,88 @@
+[gd_scene load_steps=7 format=3 uid="uid://cbgwc5no6v10m"]
+
+[ext_resource type="Script" uid="uid://b63rb1di28ayw" path="res://Scripts/Deck.gd" id="1_52fb6"]
+[ext_resource type="Texture2D" uid="uid://6xfd4o7pdvoi" path="res://Assets/Mesa.png" id="1_jv6wh"]
+[ext_resource type="PackedScene" uid="uid://cumtgew3g0lkv" path="res://Scenes/card_base.tscn" id="3_x6ack"]
+[ext_resource type="Texture2D" uid="uid://6gsfwfxbvcss" path="res://Assets/Player_hand.png" id="4_x6ack"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iacmt"]
+size = Vector2(624, 241)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ev3c"]
+size = Vector2(459, 131)
+
+[node name="Main_scene" type="Node2D"]
+
+[node name="Mesa" type="Area2D" parent="."]
+position = Vector2(589, 271)
+
+[node name="TextureRect" type="TextureRect" parent="Mesa"]
+texture_filter = 1
+offset_left = -318.0
+offset_top = -120.0
+offset_right = 320.0
+offset_bottom = 135.0
+texture = ExtResource("1_jv6wh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mesa"]
+position = Vector2(1, 6)
+shape = SubResource("RectangleShape2D_iacmt")
+
+[node name="Deck" type="Node" parent="."]
+script = ExtResource("1_52fb6")
+card_base = ExtResource("3_x6ack")
+
+[node name="Deck_label" type="RichTextLabel" parent="."]
+offset_left = 56.0
+offset_top = 98.0
+offset_right = 226.0
+offset_bottom = 173.0
+text = "Total de cartas do deck:"
+
+[node name="Hand_label" type="RichTextLabel" parent="."]
+offset_left = 399.0
+offset_top = 542.0
+offset_right = 755.0
+offset_bottom = 632.0
+text = "Mão do jogador
+"
+
+[node name="Table_label" type="RichTextLabel" parent="."]
+offset_left = 318.0
+offset_top = 70.0
+offset_right = 668.0
+offset_bottom = 145.0
+text = "Mesa
+"
+
+[node name="Start_btn" type="Button" parent="."]
+offset_left = 33.0
+offset_top = 472.0
+offset_right = 193.0
+offset_bottom = 519.0
+text = "Começar
+"
+
+[node name="Draw_btn" type="Button" parent="."]
+offset_left = 34.0
+offset_top = 550.0
+offset_right = 190.0
+offset_bottom = 605.0
+text = "Comprar"
+
+[node name="Player_hand" type="Area2D" parent="."]
+position = Vector2(443, 543)
+
+[node name="TextureRect" type="TextureRect" parent="Player_hand"]
+offset_left = -160.0
+offset_top = -72.0
+offset_right = 317.0
+offset_bottom = 72.0
+texture = ExtResource("4_x6ack")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player_hand"]
+position = Vector2(77, -1)
+shape = SubResource("RectangleShape2D_6ev3c")
+
+[connection signal="pressed" from="Start_btn" to="Deck" method="_start_game"]
+[connection signal="pressed" from="Draw_btn" to="Deck" method="draw_card"]
